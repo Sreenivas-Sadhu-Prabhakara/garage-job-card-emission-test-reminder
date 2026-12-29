@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Garage job card &amp; emission-test reminder app · Open MSME</title>
+<meta name="description" content="Free offline Android and iOS app for two-wheeler and car repair garages: a digital job card with per-registration service history, and reminders for the next service and the PUC certificate (India) or registration renewal (Philippines). All data stays on the device.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Garage job card & emission-test reminder app">
+<meta property="og:description" content="Replace the paper job card: record odometer, complaints, parts and labour per vehicle, keep the service history, and get reminded about the next service and the PUC / registration date. Offline, no account.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">garage job card</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Field service &amp; repair · India + Philippines</div>
+      <h1>Garage job card &amp; emission-test reminder</h1>
+      <p class="lede">A digital job card for a two-wheeler or car repair garage: odometer, complaints, work done, parts and labour, kept as a service history per registration number &mdash; plus a reminder for the next service and for the PUC certificate (India) or registration renewal (Philippines), so the next visit and the lapsed certificate don&rsquo;t walk out of the door.</p>
+      <div class="who">
+        <span class="pill">Two-wheeler and car repair garages</span>
+        <span class="pill reg">On-device only</span>
+        <span class="pill reg">No account</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>It replaces the paper job card. For each vehicle, keyed on its <strong>registration number</strong>, you write a card: the odometer reading, the customer&rsquo;s complaints, the work done, and the parts and labour with their prices. Close the card and it becomes part of that vehicle&rsquo;s <strong>service history</strong> &mdash; a record you don&rsquo;t rewrite.</p>
+        <p>From the history and a couple of dates you enter, the app works out what is due: the <strong>next routine service</strong> (on the garage&rsquo;s own interval), and the <strong>PUC certificate</strong> (India) or <strong>registration renewal</strong> (Philippines). It writes a polite reminder message and builds a WhatsApp or SMS link, which <strong>you</strong> send from your own phone. The app sends nothing itself.</p>
+        <p>Every amount is held in whole paise or centavos, never a decimal that can drift, and every total is the exact sum of the lines on the card.</p>
+
+        <h2>Who it&rsquo;s for</h2>
+        <p>Small two-wheeler and car repair garages in India and the Philippines that run on paper job cards, keep no service history, and never follow up &mdash; and so lose the repeat service and the chance to catch a lapsed certificate.</p>
+
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>Add a vehicle by its registration number. Type it however you like &mdash; <code>KA 01 AB 1234</code> or <code>ka01ab1234</code> open the same history.</li>
+          <li>Open a job card: odometer, complaints, work done, and each part and labour line with its price.</li>
+          <li>Close the card. It joins the vehicle&rsquo;s service history and cannot be edited &mdash; a mistake is fixed by a new card that supersedes it, so the record stays honest.</li>
+          <li>Enter the PUC expiry (India) or the registration-renewal date (Philippines). The home screen then shows what is overdue or due soon, and flags any vehicle whose date you have not entered.</li>
+          <li>Prepare a reminder, copy the message or open the WhatsApp / SMS link, send it yourself, and mark it sent.</li>
+        </ol>
+
+        <h2>The rules it works to</h2>
+        <p><strong>India &mdash; PUC certificate (CMVR rule 115).</strong> The old flat six-month validity was replaced by the Central Motor Vehicles (Sixteenth Amendment) Rules, 2026 (G.S.R. 991(E)), which set the validity by emission norm, vehicle class and age from first registration. The app uses those periods <strong>only to suggest</strong> the next expiry; the reminder itself always runs on the date printed on the certificate you enter. The periods are editable in Settings and are shown as <em>unverified</em> until you confirm them against the current rule.</p>
+        <p><strong>Philippines &mdash; registration renewal.</strong> Compulsory inspection at a private centre (PMVIC) is reported as still suspended; for renewal the owner may choose an emission test at a PETC or a PMVIC inspection. The app reminds on the <strong>registration-renewal date you enter</strong> and says &ldquo;emission test (PETC) or PMVIC inspection&rdquo;. It does not call this an &ldquo;MVIS certificate&rdquo; and does not assume how long any test result stays valid.</p>
+
+        <h2>A worked example</h2>
+        <p><em>Made-up numbers, to show the shape &mdash; the app starts empty.</em> A service card lists an oil filter at &#8377;350, one litre of engine oil at &#8377;1,200.50, and &#8377;500 labour. The total is parts &#8377;1,550.50 + labour &#8377;500.00 = <strong>&#8377;2,050.50</strong>, before any GST/VAT the garage adds. The vehicle is a BS-VI private two-wheeler first registered in March 2020; renewed today its PUC would, by the 2026 table, be suggested to expire three years on &mdash; a suggestion to confirm against the issued certificate, not a date the app files for you.</p>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer with Dart 3.12. Connect a phone or start an emulator, then:</p>
+<pre tabindex="0"><code>git clone https://github.com/sreenivas-sadhu-prabhakara/garage-job-card-emission-test-reminder.git
+cd garage-job-card-emission-test-reminder
+
+flutter pub get
+flutter run                 # on a connected phone or emulator
+
+flutter test                # every job-card, money and reminder rule
+flutter analyze
+dart format --output=none --set-exit-if-changed .
+
+flutter build apk --release # Android
+flutter build ios --release # iOS, on a Mac with Xcode</code></pre>
+
+        <h2>What it stores</h2>
+        <p>One JSON document on the device, holding your vehicles, their job cards and the reminders you prepared. There is no account, no server, no sync and no analytics, and the app makes no network calls at all. Deleting the app deletes the book, so export the CSV and summary now and then and keep the file yourself.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat">
+          <h3>One history per vehicle</h3>
+          <p>Keyed on the registration number, matched ignoring case, spaces and punctuation, so one plate never splits into two histories.</p>
+        </div>
+        <div class="feat">
+          <h3>Job cards that stay honest</h3>
+          <p>A closed card is a fixed record. A correction is a new card that supersedes it; the original stays, marked, and totals are re-summed from the lines.</p>
+        </div>
+        <div class="feat">
+          <h3>Money without drift</h3>
+          <p>Whole paise and centavos, Indian or western digit grouping, totals summed exactly. Typed commas are checked, not stripped into the wrong number.</p>
+        </div>
+        <div class="feat">
+          <h3>Reminders you send</h3>
+          <p>The app writes the message and builds a WhatsApp or SMS link; you send it and mark it sent. It never sends anything, and never shows as sent what you did not confirm.</p>
+        </div>
+        <div class="feat">
+          <h3>A PUC suggestion, not a verdict</h3>
+          <p>The CMVR 2026 validity table suggests the next expiry; the reminder runs on the date on the certificate. The periods are editable and shown unverified until you confirm them.</p>
+        </div>
+        <div class="feat">
+          <h3>No false all-clear</h3>
+          <p>A vehicle with no date entered is listed on its own, never counted as fine. Overdue items surface at the top.</p>
+        </div>
+        <div class="feat">
+          <h3>Offline and private</h3>
+          <p>No account, no server, no sync, no network calls. Everything stays on the one device, with a manual CSV and summary export as your backup.</p>
+        </div>
+        <div class="feat">
+          <h3>India and the Philippines</h3>
+          <p>One setting picks the currency and whether the expiry reminder means an Indian PUC certificate or a Philippine registration renewal.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> There is <strong>no cloud sync and no backend</strong>. The book lives on one device, it cannot be opened on a second, and there is <strong>no automatic backup</strong> &mdash; if the device is lost, wiped or reset, the book goes with it. The manual CSV and summary export is the only backup.</p>
+        <p>It is <strong>not an accounting, GST/VAT or tax tool</strong>. The job-card total is parts plus labour, before any tax the garage adds under the current rules.</p>
+        <p>It does <strong>not decide whether a vehicle is road-legal, compliant or certified</strong>. It reminds you of dates you entered. The PUC validity figures are a suggestion to confirm against the issued certificate, and are shown unverified until you tick that you have checked them. Statutory periods and penalties change &mdash; always check the current rule before you rely on a date.</p>
+        <p>In the Philippines it reminds on the <strong>registration-renewal date</strong> only. It does not track an emission-test or inspection certificate, and does not assume how long a test result is valid.</p>
+        <p>It <strong>never sends a message</strong> and has no messaging permission. It writes the text and the link; you send it yourself.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+name: garage_jobcard
+description: "Digital garage job card, per-vehicle service history and PUC / registration-renewal reminders. Offline, on-device, no account."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # The only plugin. It is the smallest well-known local key/value store that
+  # works on both Android and iOS; the book is a few hundred lines of JSON, so
+  # a database engine would be more moving parts for no gain. See the README.
+  shared_preferences: ^2.5.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
